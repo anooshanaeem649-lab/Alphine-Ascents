@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>Mountaineering Guidance</title>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #101D2C; 
+    color: #D8DCE5; 
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+.main-navbar {
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    background-color: #101D2C; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+}
+
+.logo-img{
+    height: 120px;
+    width: auto;
+} 
+
+.logo-center {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    justify-content: center;                
+}
+
+.company-name {
+    color: rgb(117, 117, 231);           
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;        
+}
+
+.menu-links {
+     text-align: center;
+     padding: 15px 0;
+     margin-bottom: 15px;
+}
+
+.menu-links a { 
+     color: rgb(117, 117, 231); 
+     text-decoration: none; 
+     margin: 0 15px; 
+     font-size: 16px; 
+     font-weight: 400;
+}
+
+.menu-links a:hover{ 
+        text-decoration: underline;
+        color: orangered; 
+}
+
+.guidelines-page { 
+    background-color: #101D2C; 
+    color: #D8DCE5; 
+}
+
+.container{ 
+    width: 90%; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 40px 0; 
+}
+
+.section-title{ 
+    text-align: center; 
+    font-size: 36px; 
+    margin-bottom: 20px; 
+    color: #FFFFFF; 
+}
+
+.section-desc{ 
+    text-align: center; 
+    max-width: 900px; 
+    margin: 0 auto 40px; 
+    font-size: 17px; 
+}
+
+.hero-guidelines{
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(images/home7.jpg) center/cover;
+    color: white; 
+    height: 80vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    padding: 0 20px;
+}
+
+.hero-guidelines h1{ 
+    font-size: 20px; 
+    color: #B175E7; 
+    letter-spacing: 3px; 
+}
+
+.hero-guidelines h2{ 
+    font-size: 44px; 
+    font-weight: bold; 
+    margin: 10px 0; 
+}
+
+.guideline-section{ 
+    padding: 60px 0; 
+}
+
+.alt-bg{ 
+    background: #0A141E; 
+}
+
+.guide-intro{ 
+    display: flex; 
+    gap: 40px; 
+    align-items: center; 
+    margin-bottom: 40px; 
+}
+
+.guide-intro img{ 
+    width: 45%; 
+    border-radius: 12px; 
+    border: 2px solid #B175E7; 
+}
+
+.guide-intro h2{ 
+    color: #B175E7; 
+    font-size: 28px; 
+    margin-bottom: 15px; 
+}
+
+.guide-intro ul{ 
+    list-style: none; 
+    padding: 0; 
+}
+
+.guide-intro ul li{ 
+    margin-bottom: 10px; 
+}
+
+.guide-intro ul li i{ 
+    color: #B175E7; 
+    margin-right: 8px; 
+}
+
+.mini-card-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+}
+
+.mini-card{
+    background: #192B42; 
+    border: 2px solid #1A2A3A; 
+    padding: 25px 15px; 
+    border-radius: 12px; 
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.mini-card:hover{
+    border-color: #B175E7;
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(177, 117, 231, 0.5);
+}
+
+.mini-card i{ 
+    font-size: 35px; 
+    color: #B175E7; 
+    margin-bottom: 15px; 
+}
+
+.mini-card h4{ 
+    color: #FFFFFF; 
+    font-size: 16px; 
+}
+
+.equipment-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 25px; 
+}
+
+.equip-card{
+    background: #192B42; 
+    border: 2px solid #B175E7; 
+    padding: 30px 15px; 
+    border-radius: 12px; 
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.equip-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(177, 117, 231, 0.6);
+}
+
+.equip-card i{ 
+    font-size: 40px; 
+    color: #B175E7; 
+    margin-bottom: 15px; 
+}
+
+.alert-card{
+    background: #192B42; 
+    border-left: 4px solid #B175E7; 
+    padding: 30px; 
+    border-radius: 8px; 
+    display: flex; 
+    gap: 20px; 
+    align-items: center;
+}
+
+.alert-card i{ 
+    font-size: 40px; 
+    color: #B175E7; 
+}
+
+.alert-card h3{ 
+    color: #B175E7; 
+    margin-bottom: 10px; 
+}
+
+.quick-reminder{ 
+    padding: 60px 0; 
+    background: #0A141E; 
+}
+
+.reminder-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+}
+
+.reminder-card{
+    background: #192B42; 
+    border: 2px solid #B175E7; 
+    padding: 30px; 
+    border-radius: 12px; 
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.reminder-card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(177, 117, 231, 0.5);
+}
+
+.reminder-card i{ 
+    font-size: 45px; 
+    color: #B175E7; 
+    margin-bottom: 15px; 
+}
+
+.reminder-card h4{ 
+    color: #FFFFFF; 
+    margin-bottom: 10px; 
+}
+
+.resource-link-card{
+    background: #192B42; 
+    border: 2px solid #B175E7; 
+    padding: 30px; 
+    border-radius: 12px; 
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.resource-link-card:hover{ 
+    box-shadow: 0 0 20px rgba(177, 117, 231, 0.4); 
+}
+
+.resource-link-card h3{ 
+    color: #FFFFFF; 
+    margin-bottom: 10px; 
+}
+
+.resource-link-card a{ 
+    color: #B175E7; 
+    text-decoration: none; 
+    font-weight: bold; 
+}
+
+.closing-guidelines{
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(images/ice1.jpg) center/cover;
+    padding: 80px 0; 
+    text-align: center;
+}
+
+.closing-guidelines h2{ 
+    color: #B175E7; 
+    font-size: 32px; 
+    margin-bottom: 20px; 
+}
+
+@media(max-width: 992px){ 
+    .guide-intro{ 
+        flex-direction: column; 
+    } 
+    .guide-intro img{ 
+        width: 100%; 
+    } 
+    .mini-card-grid{ 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+    .equipment-grid{ 
+        grid-template-columns: repeat(3, 1fr); 
+    } 
+    .reminder-grid{ 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+}
+
+@media(max-width: 768px){ 
+    .mini-card-grid, .equipment-grid, .reminder-grid{ 
+        grid-template-columns: 1fr; 
+    } 
+}
+
+.footer{
+    background-color: #0A141E;
+    color: #D8DCE5;
+    padding: 60px 0 20px 0;
+}
+
+.footer-logo{ 
+    width: 160px; 
+}
+
+.footer h4{ 
+    color: #FFFFFF; 
+    margin-bottom: 25px; 
+    font-size: 20px; 
+}
+
+.footer ul li{ 
+    margin-bottom: 10px; 
+}
+
+.footer ul li a{ 
+    color: #D8DCE5; 
+    text-decoration: none;  
+}
+
+.footer ul li a:hover{ 
+    color: #B175E7; 
+}
+
+.contact-list li i{ 
+    color: #B175E7; 
+    margin-right: 8px; 
+    width: 15px;
+}
+
+.social-icons a{ 
+    color: #D8DCE5; 
+    margin-right: 15px; 
+    font-size: 18px; 
+}
+
+.social-icons a:hover{
+     color: #B175E7; 
+}
+
+.footer-bottom{
+    border-top: 1px solid #1A2A3A;
+    margin-top: 40px;
+    padding-top: 20px;
+}
+
+.footer-bottom a{ 
+    color: #D8DCE5; 
+    text-decoration: none; 
+    margin-left: 15px; 
+}
+
+.footer-bottom a:hover{ 
+    color: #B175E7; 
+}
+</style>
+</head>
+<body>
+
+    <div class="main-navbar" id="#top">
+
+        <div class="logo-center">
+            <img src="images/firstlogo.jpg.png" class="logo-img" alt="logo">
+            
+         </div>
+         
+         <div class="menu-links">
+             <a href="home.html">Home</a>
+            <a href="history.html">History</a>
+            <a href="types.html">Types</a>
+            <a href="techniques.html">Techniques</a>
+            <a href="sheltering.html">Sheltering</a>
+            <a href="hazards.html">Hazards</a>
+            <a href="records.html">Records</a>
+            <a href="organizations.html">Organizations</a>
+            <a href="success.html">Success Stories</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="latest.html">Latest Developments</a>
+            <a href="guidelines.html">Guidelines</a>
+         </div>
+      </div>
+
+        <section class="hero-guidelines">
+            <div class="hero-overlay">
+                <h1>GENERAL MOUNTAINEERING GUIDELINES</h1>
+                <h2>Essential Advice for Responsible, Prepared and Safe Mountain Adventures</h2>
+                <p class="sub-text">“Mountaineering is an exciting outdoor activity that allows people to explore mountain landscapes and experience nature. This section introduces important guidelines that promote awareness, preparation and respect for mountain environments.”</p>
+            </div>
+        </section>
+
+        <section class="guideline-section">
+            <div class="container">
+                <div class="guide-intro">
+                    <img src="images/map.jpg" alt="Planning">
+                    <div>
+                        <h2>Plan Before You Go</h2>
+                        <p>Proper planning is an important part of every mountaineering activity. Before visiting a mountain region, individuals should understand the nature of the area, the expected weather conditions and the level of experience required. Beginners should seek guidance from qualified instructors or experienced mountain professionals.</p>
+                    </div>
+                </div>
+                <div class="mini-card-grid">
+                    <div class="mini-card"><i class="fas fa-search"></i>
+                        <h4>Research the destination</h4></div>
+                    <div class="mini-card"><i class="fas fa-signal"></i>
+                        <h4>Understand the activity level</h4></div>
+                    <div class="mini-card"><i class="fas fa-info-circle"></i>
+                        <h4>Check local information</h4></div>
+                    <div class="mini-card"><i class="fas fa-user-tie"></i>
+                        <h4>Seek qualified guidance</h4></div>
+                </div>
+            </div>
+         </section>
+
+         <section class="guideline-section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Physical and Mental Preparation</h2>
+                <p class="section-desc">Mountaineering can involve physical and mental challenges because mountain environments may include steep terrain, changing weather and demanding journeys. Physical readiness should match the type and difficulty of the planned activity.</p>
+                <div class="mini-card-grid">
+                    <div class="mini-card"><i class="fas fa-dumbbell"></i><h4>Physical Readiness</h4></div>
+                    <div class="mini-card"><i class="fas fa-brain"></i><h4>Mental Awareness</h4></div>
+                    <div class="mini-card"><i class="fas fa-user-friends"></i><h4>Teamwork</h4></div>
+                    <div class="mini-card"><i class="fas fa-check-circle"></i><h4>Responsible Decisions</h4></div>
+                </div>
+            </div>
+         </section>
+
+         <section class="guideline-section">
+            <div class="container">
+                <h2 class="section-title">Clothing and Essential Equipment</h2>
+                <p class="section-desc">Suitable clothing and equipment help participants remain prepared for changing mountain conditions. The type of equipment required depends on the location, season, activity and environmental conditions.</p>
+                <div class="equipment-grid">
+                    <div class="equip-card"><i class="fas fa-tshirt"></i> 
+                        <h4>Clothing & Layers</h4></div>
+                    <div class="equip-card"><i class="fas fa-hiking"></i
+                        h4>Suitable Footwear</h4></div>
+                    <div class="equip-card"><i class="fas fa-backpack"></i>
+                        <h4>Backpacks & Storage</h4></div>
+                    <div class="equip-card"><i class="fas fa-phone-alt"></i>
+                        <h4>Communication Equipment</h4></div>
+                    <div class="equip-card"><i class="fas fa-hard-hat"></i>
+                        <h4>Personal Protective Equipment</h4></div>
+                </div>
+            </div>
+         </section>
+
+         <section class="guideline-section alt-bg">
+            <div class="container">
+                <div class="guide-intro">
+                    <img src="images/hazard1f.jpg" alt="Weather">
+                    <div>
+                        <h2>Weather and Environmental Awareness</h2>
+                        <p>Mountain weather can change quickly and may differ significantly from conditions in nearby towns and valleys. Temperature, wind, snowfall, rainfall and visibility can all affect mountain environments. Weather-related warnings should always be taken seriously.</p>
+                        <ul>
+                            <li><i class="fas fa-cloud"></i> Changing weather conditions</li>
+                            <li><i class="fas fa-wind"></i> Temperature and wind awareness</li>
+                            <li><i class="fas fa-eye"></i> Visibility and local forecasts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <section class="guideline-section">
+            <div class="container">
+                <h2 class="section-title">Teamwork and Communication</h2>
+                <p class="section-desc">Mountaineering often involves working as a team. Good communication, mutual respect and cooperation help group members understand one another and make responsible decisions.</p>
+                <div class="mini-card-grid">
+                    <div class="mini-card"><i class="fas fa-comments"></i>
+                        <h4>Clear Communication</h4></div>
+                    <div class="mini-card"><i class="fas fa-handshake"></i>
+                        <h4>Mutual Respect</h4></div>
+                    <div class="mini-card"><i class="fas fa-users"></i>
+                        <h4>Team Cooperation</h4></div>
+                    <div class="mini-card"><i class="fas fa-user-shield"></i>
+                        <h4>Qualified Leadership</h4></div>
+                </div>
+            </div>
+         </section>
+
+         <section class="guideline-section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Health, Altitude and Personal Well-being</h2>
+                <p class="section-desc">Mountain environments can place additional demands on the human body, especially at high altitudes. Anyone feeling unwell should inform their group leader and seek appropriate medical advice rather than ignoring symptoms.</p>
+                <div class="alert-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <h3>Remember</h3>
+                        <p>Reaching a summit is never more important than a person's health and safety. Follow qualified medical and mountain-professional guidance.</p>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <section class="guideline-section">
+            <div class="container">
+                <h2 class="section-title">Respect Nature and Keep Mountains Clean</h2>
+                <p class="section-desc">Mountain environments are home to unique plants, animals and natural ecosystems. Responsible visitors should help protect these areas and respect the communities that live in mountain regions.</p>
+                <div class="mini-card-grid">
+                    <div class="mini-card"><i class="fas fa-trash-alt"></i>
+                        <h4>Leave No Litter</h4></div>
+                    <div class="mini-card"><i class="fas fa-paw"></i>
+                        <h4>Protect Wildlife</h4></div>
+                    <div class="mini-card"><i class="fas fa-home"></i>
+                        <h4>Respect Local Communities</h4></div>
+                    <div class="mini-card"><i class="fas fa-tree"></i>
+                        <h4>Preserve Natural Landscapes</h4></div>
+                </div>
+            </div>
+         </section>
+
+         <section class="guideline-section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Emergency Awareness and Responsible Decisions</h2>
+                <p class="section-desc">Mountain activities may involve unexpected situations, and assistance can sometimes be difficult to reach. When conditions become unsuitable or a participant feels unwell, changing or stopping the plan is a responsible decision.</p>
+                <div class="mini-card-grid">
+                    <div class="mini-card"><i class="fas fa-phone-volume"></i>
+                        <h4>Know Local Emergency Contacts</h4></div>
+                    <div class="mini-card"><i class="fas fa-clipboard-list"></i>
+                        <h4>Understand Organizer Arrangements</h4></div>
+                    <div class="mini-card"><i class="fas fa-bullhorn"></i>
+                        <h4>Communicate Concerns</h4></div>
+                    <div class="mini-card"><i class="fas fa-shield-alt"></i>
+                        <h4>Put Safety First</h4></div>
+                </div>
+            </div>
+         </section>
+
+         <section class="quick-reminder">
+            <div class="container">
+                <h2 class="section-title">General Guidelines — Quick Reminder</h2>
+                <div class="reminder-grid">
+                    <div class="reminder-card"><i class="fas fa-map-marked-alt"></i>
+                        <h4>Plan Responsibly</h4><p>Understand the destination and the nature of the activity...</p></div>
+                    <div class="reminder-card"><i class="fas fa-cloud-sun"></i>
+                        <h4>Stay Weather Aware</h4><p>Pay attention to weather forecasts and local advisories...</p></div>
+                    <div class="reminder-card"><i class="fas fa-user-friends"></i>
+                        <h4>Respect Your Team</h4><p>Communicate clearly and respect everyone's abilities...</p></div>
+                    <div class="reminder-card"><i class="fas fa-backpack"></i>
+                        <h4>Be Prepared</h4><p>Use appropriate clothing and equipment for the activity...</p></div>
+                    <div class="reminder-card"><i class="fas fa-heartbeat"></i>
+                        <h4>Prioritize Well-being</h4><p>Take health concerns seriously and seek qualified advice...</p></div>
+                    <div class="reminder-card"><i class="fas fa-leaf"></i>
+                        <h4>Protect Nature</h4><p>Respect wildlife, local communities and mountain environments...</p></div>
+                </div>
+            </div>
+         </section>
+
+         <section class="resources-guidelines">
+            <div class="container">
+                <h2 class="section-title">Official Guidelines and Useful Resources</h2>
+                <div class="resource-link-card">
+                    <h3>UIAA</h3>
+                    <p>International mountaineering ethics, environmental responsibility and mountain sports guidance.</p>
+                    <a href="https://www.theuiaa.org" target="_blank">Read the Mountain Ethic Declaration <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="resource-link-card">
+                    <h3>Swiss Alpine Club (SAC)</h3>
+                    <p>General information about mountain safety, planning and responsible outdoor activities.</p>
+                    <a href="https://mc2ct.org/resources/ten-essentials-of-mountaineering/" target="_blank">Read Safety When Mountaineering <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="resource-link-card">
+                    <h3>New Zealand Mountain Safety Council</h3>
+                    <p>Educational information about mountaineering preparation and mountain awareness.</p>
+                    <a href="https://natureexplorer.pk/adventures/mountaineering/mountaineering-in-pakistan/" target="_blank">Explore Mountaineering Guidance <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+         </section>
+
+         <section class="closing-guidelines">
+            <div class="closing-overlay">
+                <div class="container">
+                    <h2>Explore Responsibly, Respect the Mountains</h2>
+                    <p>“Mountains offer unforgettable experiences, beautiful landscapes and opportunities for learning. However, every mountain environment deserves respect and careful consideration. At Alpine Ascents, we believe that knowledge, responsibility and respect are essential parts of every mountain adventure.”</p>
+                </div>
+            </div>
+         </section>
+
+         <footer class="footer">
+           <div class="container">
+               <div class="row">
+            
+            <div class="col-12 col-lg-3 mb-4">
+                <img src="images/firstlogo.jpg.png" alt="Alpine Ascents Logo" class="footer-logo">
+                <p>Few steps away from the peaks. Discovering different mountain ranges, enjoying breathtaking sunrises, and experiencing the beauty of high-altitude adventure with Alpine Ascents...</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/accounts/login/?hl=en"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    <a href="https://x.com/?lang=en"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>Experiences</h4>
+                <ul class="list-unstyled">
+                    <li><a href="https://www.apricottours.pk/tour-tag/pakistan-mountains/">Expedition Packages</a></li>
+
+                    <li><a href="https://ascent.lifehappensoutdoors.com/?utm_source=google&utm_medium=cpc&utm_campaign=ascent_uae_membership_pilot_2026&utm_id=24471205183&utm_content=ascent_uae_search_rsa&utm_term=mountain%20training%20programme&gad_source=1&gad_campaignid=24471205183&gbraid=0AAAAADLpv_51xsuas00XOQMlMdnJcsQOU&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTtsgH0NnVkNN4YhyqK699H1HM4kijoDNYt0kEBbnatKcXgRLAEUrc0aArlwEALw_wcB">Training Programs</a></li>
+
+                    <li><a href="https://www.namasadventure.com/gear-rental-namas-adventure">Gear Rental</a></li>
+
+                    <li><a href="https://www.alpine-guides.com/climb/planning-your-climbing-trip/accomodation/">Accommodation</a></li>
+                    
+                    <li><a href="https://www.tripadvisor.com/Attractions-g295414-Activities-c61-t215-Karachi_Sindh_Province.html">Activities & Tours</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>About Us</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Who We Are</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Partner Program</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-lg-3 mb-4">
+                <h4>Contact Us</h4>
+                <ul class="list-unstyled contact-list">
+                    <li><i class="fas fa-envelope"></i> info@alpineaascents.com</li>
+                    <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Karachi, Sindh, Pakistan</li>
+                </ul>
+
+                <h4 class="quick">Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr style="border-color: #1A2A3A; margin: 30px 0;">
+
+        <div class="row footer-bottom">
+            <div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <p>© 2026 Alpine Ascents. All rights reserved.</p>
+            </div>
+            <div class="col-12 col-md-6 text-center text-md-end">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>

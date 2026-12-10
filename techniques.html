@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>Techniques Of Climbing</title>
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #101D2C; 
+    color: #D8DCE5; 
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+.main-navbar {
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    background-color: #101D2C; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+}
+
+.logo-img{
+    height: 120px;
+    width: auto;
+} 
+
+.logo-center {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    justify-content: center;                
+}
+
+.company-name {
+    color: rgb(117, 117, 231);           
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;        
+}
+
+.menu-links {
+     text-align: center;
+     padding: 15px 0;
+     margin-bottom: 15px;
+}
+
+.menu-links a { 
+     color: rgb(117, 117, 231); 
+     text-decoration: none; 
+     margin: 0 15px; 
+     font-size: 16px; 
+     font-weight: 400;
+}
+
+.menu-links a:hover{ 
+        text-decoration: underline;
+        color: orangered; 
+}
+
+.techniques-page { 
+    background-color: #101D2C; 
+    color: #D8DCE5; 
+}
+
+.container{ 
+    width: 90%; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 60px 0; 
+}
+
+.section-title{ 
+    text-align: center; 
+    font-size: 36px; 
+    margin-bottom: 40px; 
+    color: #FFFFFF; 
+}
+
+.hero{ 
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(images/header.tec.jpg) center/cover fixed;
+    color: white;
+    padding: 150px 20px;
+    text-align: center;
+}
+
+.hero h1{ 
+    font-size: 50px; 
+    font-weight: bold; 
+}
+
+.hero p{ 
+    font-size: 20px; 
+    margin-top: 15px; 
+}
+
+.intro{ 
+    background: #101D2C; 
+}
+
+.intro-box{ 
+    display: flex; 
+    gap: 40px; 
+    align-items: center; 
+}
+
+.intro-img img{ 
+    width: 100%; 
+    border-radius: 12px; 
+}
+
+.intro-text h2{ 
+    font-size: 28px; 
+    margin-bottom: 15px; 
+    color: #B175E7; 
+}
+
+@media(max-width: 768px){ .intro-box{ flex-direction: column; } }
+
+.technique-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+}
+
+.tech-card{ 
+    background: #0A141E;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #1A2A3A;
+    transition: 0.4s;
+    height: 100%;
+}
+
+.card-img-wrapper{ 
+    overflow: hidden; 
+}
+
+.tech-card img{ 
+    width: 100%; 
+    height: 220px; 
+    object-fit: cover; 
+    transition: transform 0.4s ease; 
+}
+
+.tech-card .card-body{ 
+    padding: 25px; 
+}
+
+.tech-card h3{ 
+    color: #B175E7; 
+    margin-bottom: 15px; 
+    font-size: 20px; 
+}
+
+.tech-card h5{ 
+    color: #FFFFFF; 
+    margin-bottom: 10px; 
+}
+
+.tech-card ul{ 
+    list-style: none; 
+    padding-left: 0; 
+}
+
+.tech-card ul li{ 
+    margin-bottom: 8px; 
+}
+
+.tech-card ul li:before { 
+    content: "✓ "; 
+    color: #B175E7; 
+    margin-right: 8px; 
+}
+
+.tech-card:hover{
+    border-color: #B175E7;
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(177, 117, 231, 0.6);
+}
+
+.tech-card:hover img{ 
+    transform: scale(1.1); 
+}
+
+.equip-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+    text-align: center; 
+}
+
+.equip-item{ 
+    background: #0A141E; 
+    padding: 15px; 
+    border-radius: 12px; 
+    border: 1px solid #1A2A3A; 
+}
+
+.equip-item img{ 
+    width: 100%; 
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 8px; 
+}
+
+.equip-item h4{ 
+    margin-top: 10px; 
+    color: #B175E7; 
+}
+
+.safety{ 
+    background: #0A141E; 
+}
+
+.safety-box{ 
+    display: flex; 
+    gap: 30px; 
+    align-items: center; 
+    padding: 30px; 
+    border-radius: 12px; 
+}
+
+.safety-box img{ 
+    width: 50%; 
+    border-radius: 8px; 
+}
+
+.safety-box h3{ 
+    color: #B175E7; 
+    font-size: 28px; 
+}
+
+@media(max-width: 768px){ .safety-box{ flex-direction: column; } .safety-box img{ width: 100%; } }
+
+.tips-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; 
+}
+
+.tip-card{ 
+    background: #0A141E; 
+    border: 2px solid #B175E7; 
+    color: white; 
+    padding: 25px; 
+    border-radius: 12px; 
+    text-align: center; 
+    transition: 0.3s; 
+}
+
+.tip-card:hover{
+    transform: translateY(-5px); 
+    box-shadow: 0 0 15px rgba(177, 117, 231, 0.4); 
+}
+
+.tip-card h4{ 
+    margin-bottom: 10px; 
+    color: #B175E7; 
+}
+
+@media(max-width: 992px){ .technique-grid{ grid-template-columns: repeat(2, 1fr); } .equip-grid{ grid-template-columns: repeat(2, 1fr); } .tips-grid{ grid-template-columns: repeat(2, 1fr); } }
+
+@media(max-width: 600px){ .technique-grid{ grid-template-columns: 1fr; } }
+
+.footer{
+    background-color: #0A141E;
+    color: #D8DCE5;
+    padding: 60px 0 20px 0;
+}
+
+.footer-logo{ 
+    width: 160px; 
+}
+
+.footer h4{ 
+    color: #FFFFFF; 
+    margin-bottom: 25px; 
+    font-size: 20px; 
+}
+
+.footer ul li{ 
+    margin-bottom: 10px; 
+}
+
+.footer ul li a{ 
+    color: #D8DCE5; 
+    text-decoration: none;  
+}
+
+.footer ul li a:hover{ 
+    color: #B175E7; 
+}
+
+.contact-list li i{ 
+    color: #B175E7; 
+    margin-right: 8px; 
+    width: 15px;
+}
+
+.social-icons a{ 
+    color: #D8DCE5; 
+    margin-right: 15px; 
+    font-size: 18px; 
+}
+
+.social-icons a:hover{
+     color: #B175E7; 
+}
+
+.footer-bottom{
+    border-top: 1px solid #1A2A3A;
+    margin-top: 40px;
+    padding-top: 20px;
+}
+
+.footer-bottom a{ 
+    color: #D8DCE5; 
+    text-decoration: none; 
+    margin-left: 15px; 
+}
+
+.footer-bottom a:hover{ 
+    color: #B175E7; 
+}
+
+</style>
+</head>
+<body>
+
+    <div class="main-navbar" id="#top">
+
+        <div class="logo-center">
+            <img src="images/firstlogo.jpg.png" class="logo-img" alt="logo">
+            
+         </div>
+         
+         <div class="menu-links">
+            <a href="home.html">Home</a>
+            <a href="history.html">History</a>
+            <a href="types.html">Types</a>
+            <a href="techniques.html">Techniques</a>
+            <a href="sheltering.html">Sheltering</a>
+            <a href="hazards.html">Hazards</a>
+            <a href="records.html">Records</a>
+            <a href="organizations.html">Organizations</a>
+            <a href="success.html">Success Stories</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="latest.html">Latest Developments</a>
+            <a href="guidelines.html">Guidelines</a>
+         </div>
+        </div>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Mountaineering Techniques</h1>
+                <p>Learn the basic skills, methods and preparation required for mountain exploration</p>
+            </div>
+         </section>
+
+         <section class="intro">
+            <div class="container">
+                <div class="intro-box">
+                    <div class="intro-img">
+                        <img src="images/tec.intro1.jpg" alt="Snow mountains">
+                    </div>
+                    <div class="intro-text">
+                        <h2>Introduction to Mountaineering Techniques</h2>
+                        <p>Mountaineering techniques are the skills and methods used by climbers to explore and travel through mountain environments. These techniques help climbers navigate different terrains, prepare for changing weather conditions and make better decisions during expeditions.</p>
+                        <p>Mountaineering requires physical fitness, proper knowledge, teamwork, planning and suitable equipment. Learning about these techniques helps climbers understand the importance of preparation and safety.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="techniques">
+            <div class="container">
+                <h2 class="section-title">Main Mountaineering Techniques</h2>
+                <div class="technique-grid">
+
+                    <div class="tech-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/tec2img.jpg" alt="Hiking">
+                        </div>
+                        <div class="card-body">
+                            <h3>1. Physical Fitness and Preparation</h3>
+                            <p>Climbing needs good stamina. Climbers need good stamina, strength and balance to deal with long journeys and challenging mountain environments.</p>
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Stamina and endurance</li>
+                                <li>Balance and coordination</li>
+                                <li>Agility and preparation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/map.jpg" alt="Map planning">
+                        </div>
+                        <div class="card-body">
+                            <h3>2. Route Planning and Navigation</h3>
+                            <p>Route planning helps climbers understand the mountain environment before starting an expedition. Maps and GPS devices provide useful information.</p>
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Understanding mountain maps</li>
+                                <li>GPS and navigation tools</li>
+                                <li>Expedition planning</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/tec3.jpg" alt="Weather">
+                        </div>
+                        <div class="card-body">
+                            <h3>3. Weather Awareness</h3>
+                            <p>Mountain weather can change very quickly. Climbers must understand weather conditions before and during an expedition.</p>
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Weather forecasts</li>
+                                <li>Temperature changes</li>
+                                <li>Understanding weather warnings</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/4card.jpg" alt="Camping">
+                        </div>
+                        <div class="card-body">
+                            <h3>4. Acclimatization and Altitude</h3>
+                            <p>As climbers travel to higher elevations, oxygen decreases. The body needs time to adjust. This process is called acclimatization.</p>
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Understanding altitude</li>
+                                <li>Allowing time for acclimatization</li>
+                                <li>Recognizing altitude sickness</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/team.jpg" alt="Team">
+                        </div>
+                        <div class="card-body">
+                            <h3>5. Teamwork and Communication</h3>
+                            <p>Teamwork plays an important role in mountaineering. Climbers often work together during expeditions and share responsibilities.</p>
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Team coordination</li>
+                                <li>Clear communication</li>
+                                <li>Supporting team members</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/tec.last.jpg" alt="Ice climbing">
+                        </div>
+                        <div class="card-body">
+                            <h3>6. Technical Climbing Knowledge</h3>
+                            <p>Technical climbing involves specialized knowledge for dealing with rocks, ice and snow. These skills are gained through proper training.</p>
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Understanding climbing equipment</li>
+                                <li>Rock and ice climbing knowledge</li>
+                                <li>Following established safety practices</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+         </section>
+
+        
+         <section class="equipment">
+            <div class="container">
+                <h2 class="section-title">Equipment and Preparation</h2>
+                <div class="equip-grid">
+                    <div class="equip-item">
+                        <img src="images/hel.tec1.jpg" alt="Helmet">
+                        <h4>Climbing Helmet</h4>
+                        <p>Head protection</p>
+                    </div>
+                    <div class="equip-item">
+                        <img src="images/bag.tec.jpg" alt="Backpack">
+                        <h4>Backpack</h4>
+                        <p>Carries supplies</p>
+                    </div>
+                    <div class="equip-item">
+                        <img src="images/pro.tec.jpg" alt="Clothing">
+                        <h4>Protective Clothing</h4>
+                        <p>Weather protection</p>
+                    </div>
+                    <div class="equip-item">
+                        <img src="images/nav.tec.jpg" alt="Navigation">
+                        <h4>Navigation Tools</h4>
+                        <p>Maps and GPS</p>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+        
+         <section class="safety">
+            <div class="container">
+                <h2 class="section-title">Safety Guidelines</h2>
+                <div class="safety-box">
+                    <img src="images/safty.tec.jpg" alt="Safety">
+                    <div>
+                        <h3>Mountain Safety First</h3>
+                        <p>Safety is the most important part of mountaineering. Every climber should follow established safety practices and be prepared for emergencies.</p>
+                        <ul>
+                            <li>Have an emergency plan</li>
+                            <li>Carry a first aid kit</li>
+                            <li>Use communication devices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+        
+         <section class="tips">
+            <div class="container">
+                <h2 class="section-title">Important Tips for Mountaineers</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>Learn First</h4>
+                        <p>Understand basic mountain knowledge</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Check Weather</h4>
+                        <p>Stay aware of weather conditions</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Work Together</h4>
+                        <p>Teamwork helps in difficult situations</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>Stay Healthy</h4>
+                        <p>Maintain fitness and proper diet</p>
+                    </div>
+                </div>
+            </div>
+          </section>
+            
+         <footer class="footer">
+           <div class="container">
+               <div class="row">
+            
+            <div class="col-12 col-lg-3 mb-4">
+                <img src="images/firstlogo.jpg.png" alt="Alpine Ascents Logo" class="footer-logo">
+                <p>Few steps away from the peaks. Discovering different mountain ranges, enjoying breathtaking sunrises, and experiencing the beauty of high-altitude adventure with Alpine Ascents...</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/accounts/login/?hl=en"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    <a href="https://x.com/?lang=en"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>Experiences</h4>
+                <ul class="list-unstyled">
+                    <li><a href="https://www.apricottours.pk/tour-tag/pakistan-mountains/">Expedition Packages</a></li>
+
+                    <li><a href="https://ascent.lifehappensoutdoors.com/?utm_source=google&utm_medium=cpc&utm_campaign=ascent_uae_membership_pilot_2026&utm_id=24471205183&utm_content=ascent_uae_search_rsa&utm_term=mountain%20training%20programme&gad_source=1&gad_campaignid=24471205183&gbraid=0AAAAADLpv_51xsuas00XOQMlMdnJcsQOU&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTtsgH0NnVkNN4YhyqK699H1HM4kijoDNYt0kEBbnatKcXgRLAEUrc0aArlwEALw_wcB">Training Programs</a></li>
+
+                    <li><a href="https://www.namasadventure.com/gear-rental-namas-adventure">Gear Rental</a></li>
+
+                    <li><a href="https://www.alpine-guides.com/climb/planning-your-climbing-trip/accomodation/">Accommodation</a></li>
+                    
+                    <li><a href="https://www.tripadvisor.com/Attractions-g295414-Activities-c61-t215-Karachi_Sindh_Province.html">Activities & Tours</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>About Us</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Who We Are</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Partner Program</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-lg-3 mb-4">
+                <h4>Contact Us</h4>
+                <ul class="list-unstyled contact-list">
+                    <li><i class="fas fa-envelope"></i> info@alpineaascents.com</li>
+                    <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Karachi, Sindh, Pakistan</li>
+                </ul>
+
+                <h4 class="quick">Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr style="border-color: #1A2A3A; margin: 30px 0;">
+
+        <div class="row footer-bottom">
+            <div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <p>© 2026 Alpine Ascents. All rights reserved.</p>
+            </div>
+            <div class="col-12 col-md-6 text-center text-md-end">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>

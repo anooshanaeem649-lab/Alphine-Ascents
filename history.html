@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>History of Mountain</title>
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #101D2C; 
+    color: #D8DCE5; 
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+.main-navbar {
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    background-color: #101D2C; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+}
+
+.logo-img{
+    height: 120px;
+    width: auto;
+} 
+
+.logo-center {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    justify-content: center;                
+}
+
+.company-name {
+    color: rgb(117, 117, 231);           
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;        
+}
+
+.menu-links {
+        text-align: center;
+        padding: 15px 0;
+        margin-bottom: 15px;
+ }
+
+.menu-links a { 
+        color: rgb(117, 117, 231); 
+        text-decoration: none; 
+        margin: 0 15px; 
+        font-size: 16px; 
+        font-weight: 400;
+}
+
+.menu-links a:hover{ 
+        text-decoration: underline;
+        color: orangered; 
+}
+
+section{
+    padding: 70px 10%;
+}
+
+.history-header{
+    background-image: url(images/climb10.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    padding: 140px 20px;
+    position: relative;
+}
+
+.history-header::before{ 
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(16, 29, 44, 0.8);
+}
+
+.history-header h1{
+    position: relative;
+    font-size: 50px;
+    font-weight: bold;
+    color: #FFFFFF; 
+}
+.history-header p{
+    position: relative;
+    font-size: 20px;
+    color: #D8DCE5;
+    margin-top: 15px;
+}
+
+.intro{
+    display: flex; 
+    gap: 50px;
+    align-items: center;
+}
+
+.intro-img{
+    flex: 1;
+}
+
+.intro-img img{
+    width: 100%;
+    border-radius: 12px;
+}
+
+.intro-text{
+    flex: 1;
+}
+
+.intro-text h2{
+    font-size: 36px;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.intro-text h2::before{ 
+    content: '⛰ ';
+    color: #B175E7;
+}
+
+.timeline{
+    text-align: center;
+}
+
+.timeline h2{
+    font-size: 36px;
+    color: #FFFFFF;
+    margin-bottom: 60px;
+}
+
+.timeline-container{
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.timeline-container::before{
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 5%;
+    width: 90%;
+    height: 3px;
+    background-color: #B175E7;
+    z-index: 0;
+}
+
+.timeline-item{
+    width: 23%;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-item .circle{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #101D2C;
+    border: 3px solid #B175E7;
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-item .circle i{
+    font-size: 30px;
+    color: #B175E7;
+}
+
+.timeline-item h3 {
+    color: #B175E7;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.timeline-item p{
+    font-size: 14px;
+}
+
+.milestones h2{
+    font-size: 36px;
+    color: #FFFFFF;
+    margin-bottom: 40px;
+}
+
+.milestones h2::before{
+    content: '🏆 ';
+    color: #B175E7;
+}
+
+.milestone-box{
+    display: flex; 
+    gap: 20px;
+    background-color: #1A2A3A; 
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+    align-items: center;
+}
+
+.milestone-box:hover{
+    background-color: #B175E7; 
+    transform: translateX(10px);
+}
+
+.milestone-box img{
+    width: 90px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.milestone-box h4{
+    color: #FFFFFF;
+    font-size: 22px;
+}
+
+.milestone-box p{
+    color: #D8DCE5;
+    font-size: 15px;
+}
+
+.footer{
+    background-color: #0A141E;
+    color: #D8DCE5;
+    padding: 60px 0 20px 0;
+}
+
+.footer-logo{ 
+    width: 160px; 
+}
+
+.footer h4{ 
+    color: #FFFFFF; 
+    margin-bottom: 25px; 
+    font-size: 20px; 
+}
+
+.footer ul li{ 
+    margin-bottom: 10px; 
+}
+
+.footer ul li a{ 
+    color: #D8DCE5; 
+    text-decoration: none;  
+}
+
+.footer ul li a:hover{ 
+    color: #B175E7; 
+}
+
+.contact-list li i{ 
+    color: #B175E7; 
+    margin-right: 8px; 
+    width: 15px;
+}
+
+.social-icons a{ 
+    color: #D8DCE5; 
+    margin-right: 15px; 
+    font-size: 18px; 
+}
+
+.social-icons a:hover{
+     color: #B175E7; 
+}
+
+.footer-bottom{
+    border-top: 1px solid #1A2A3A;
+    margin-top: 40px;
+    padding-top: 20px;
+}
+
+.footer-bottom a{ 
+    color: #D8DCE5; 
+    text-decoration: none; 
+    margin-left: 15px; 
+}
+
+.footer-bottom a:hover{ 
+    color: #B175E7; 
+}
+
+</style>
+</head>
+
+
+<body>
+
+    <div class="main-navbar" id="#top">
+
+        <div class="logo-center">
+            <img src="images/firstlogo.jpg.png" class="logo-img" alt="logo">
+            
+         </div>
+         
+         <div class="menu-links">
+             <a href="home.html">Home</a>
+            <a href="history.html">History</a>
+            <a href="types.html">Types</a>
+            <a href="techniques.html">Techniques</a>
+            <a href="sheltering.html">Sheltering</a>
+            <a href="hazards.html">Hazards</a>
+            <a href="records.html">Records</a>
+            <a href="organizations.html">Organizations</a>
+            <a href="success.html">Success Stories</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="latest.html">Latest Developments</a>
+            <a href="guidelines.html">Guidelines</a>
+         </div>
+      </div>
+
+    <section class="history-header">
+        <h1>History of <span>Mountaineering</span></h1>
+        <p>From Ancient Explorers to Modern-Day Climbers</p>
+    </section>
+
+    <section class="intro">
+        <div class="intro-img">
+            <img src="images/climblogo4.jpg" alt="Climbers">
+        </div>
+        <div class="intro-text">
+            <h2>Introduction</h2>
+            <p>Mountaineering is one of the oldest and most exciting outdoor activities in the world. It is the sport of climbing and exploring mountains, which requires courage, patience, physical fitness, and determination...<br><br>
+            The history of mountaineering goes back thousands of years when people explored mountains for survival, travel, and discovery. Over time, mountain climbing developed into a popular adventure sport. Many explorers and climbers started climbing high peaks to discover new routes and achieve remarkable goals...<br><br>
+            Today, mountaineering has become a worldwide activity. Modern equipment, advanced technology, and professional training have made mountain expeditions more organized. From the early explorers to today's professional climbers, mountaineering continues to inspire people to explore nature and reach new heights...<br><br>
+            Over time, it has evolved from a survival skill to a popular sport and
+            a symbol of human courage and determination.</p>
+        </div>
+    </section>
+
+    
+    <section class="timeline">
+        <h2>Historical Timeline</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="circle"><i class="fas fa-hiking"></i></div>
+                <h3>Ancient Times</h3>
+                <p>Early humans climbed mountains for survival</p>
+            </div>
+            <div class="timeline-item">
+                <div class="circle"><i class="fas fa-mountain"></i></div>
+                <h3>18th - 19th Century</h3>
+                <p>Mountaineering gained popularity in Europe</p>
+            </div>
+            <div class="timeline-item">
+                <div class="circle"><i class="fas fa-snowflake"></i></div>
+                <h3>20th Century</h3>
+                <p>With better gear, more people explored higher peaks</p>
+            </div>
+            <div class="timeline-item">
+                <div class="circle"><i class="fas fa-rocket"></i></div>
+                <h3>Modern Era</h3>
+                <p>Today, it's a global adventure with advanced technology</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="milestones">
+        <h2>Key Milestones</h2>
+        <div class="milestone-box">
+            <img src="images/firstman.png" alt="Everest">
+            <div>
+                <h4>1975</h4>
+                <p>First Ascentof MT.Everest by Sir Edmund Hillary and Tenzing Norgay</p>
+            </div>
+        </div>
+        <div class="milestone-box">
+            <img src="images/secondgirl.png" alt="Woman">
+            <div>
+                <h4>1975</h4>
+                <p>First Woman to Summit Everest - Junko Tabei from Japan</p>
+            </div>
+        </div>
+        <div class="milestone-box">
+            <img src="images/thirdman.png" alt="Winter">
+            <div>
+                <h4>1980</h4>
+                <p>First Winter Ascent of Mt.Everest by polish Climbers</p>
+            </div>
+         </div>
+             </section>
+
+
+         <footer class="footer">
+           <div class="container">
+               <div class="row">
+            
+            <div class="col-12 col-lg-3 mb-4">
+                <img src="images/firstlogo.jpg.png" alt="Alpine Ascents Logo" class="footer-logo">
+                <p>Few steps away from the peaks. Discovering different mountain ranges, enjoying breathtaking sunrises, and experiencing the beauty of high-altitude adventure with Alpine Ascents...</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/accounts/login/?hl=en"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    <a href="https://x.com/?lang=en"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>Experiences</h4>
+                <ul class="list-unstyled">
+                    <li><a href="https://www.apricottours.pk/tour-tag/pakistan-mountains/">Expedition Packages</a></li>
+
+                    <li><a href="https://ascent.lifehappensoutdoors.com/?utm_source=google&utm_medium=cpc&utm_campaign=ascent_uae_membership_pilot_2026&utm_id=24471205183&utm_content=ascent_uae_search_rsa&utm_term=mountain%20training%20programme&gad_source=1&gad_campaignid=24471205183&gbraid=0AAAAADLpv_51xsuas00XOQMlMdnJcsQOU&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTtsgH0NnVkNN4YhyqK699H1HM4kijoDNYt0kEBbnatKcXgRLAEUrc0aArlwEALw_wcB">Training Programs</a></li>
+
+                    <li><a href="https://www.namasadventure.com/gear-rental-namas-adventure">Gear Rental</a></li>
+
+                    <li><a href="https://www.alpine-guides.com/climb/planning-your-climbing-trip/accomodation/">Accommodation</a></li>
+                    
+                    <li><a href="https://www.tripadvisor.com/Attractions-g295414-Activities-c61-t215-Karachi_Sindh_Province.html">Activities & Tours</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>About Us</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Who We Are</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Partner Program</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-lg-3 mb-4">
+                <h4>Contact Us</h4>
+                <ul class="list-unstyled contact-list">
+                    <li><i class="fas fa-envelope"></i> info@alpineaascents.com</li>
+                    <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Karachi, Sindh, Pakistan</li>
+                </ul>
+
+                <h4 class="quick">Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr style="border-color: #1A2A3A; margin: 30px 0;">
+
+        <div class="row footer-bottom">
+            <div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <p>© 2026 Alpine Ascents. All rights reserved.</p>
+            </div>
+            <div class="col-12 col-md-6 text-center text-md-end">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+  
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>

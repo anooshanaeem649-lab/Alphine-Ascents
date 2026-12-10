@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>Mountain Gallery</title>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #101D2C; 
+    color: #D8DCE5; 
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+.main-navbar {
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    background-color: #101D2C; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+}
+
+.logo-img{
+    height: 120px;
+    width: auto;
+} 
+
+.logo-center {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    justify-content: center;                
+}
+
+.company-name {
+    color: rgb(117, 117, 231);           
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;        
+}
+
+.menu-links {
+     text-align: center;
+     padding: 15px 0;
+     margin-bottom: 15px;
+}
+
+.menu-links a { 
+     color: rgb(117, 117, 231); 
+     text-decoration: none; 
+     margin: 0 15px; 
+     font-size: 16px; 
+     font-weight: 400;
+}
+
+.menu-links a:hover{ 
+        text-decoration: underline;
+        color: orangered; 
+}
+
+.gallery-page { 
+background-color: #101D2C; 
+color: #D8DCE5; 
+}
+
+.container{ 
+width: 90%; 
+max-width: 1200px; 
+margin: 0 auto; 
+padding: 40px 0; 
+}
+
+.section-title{ 
+text-align: center; 
+font-size: 36px; 
+margin-bottom: 20px; 
+color: #FFFFFF; 
+}
+
+.section-desc{ 
+text-align: center; 
+max-width: 900px; 
+margin: 0 auto 40px; 
+font-size: 17px; 
+}
+
+.hero-gallery{
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(images/gallerylogo.jpg) center/cover;
+    color: white; 
+    height: 80vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    padding: 0 20px;
+}
+
+.hero-gallery h1{ 
+    font-size: 20px; 
+    color: #B175E7; 
+    letter-spacing: 3px; 
+}
+
+.hero-gallery h2{ 
+    font-size: 44px; 
+    font-weight: bold; 
+    margin: 10px 0; 
+}
+
+.landscapes, .expeditions, .environment, .videos, .types-visual, .highlights, .final-gallery-msg { padding: 40px 0; 
+}
+
+.landscape-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px; 
+}
+
+.gallery-card{ 
+    background: #192B42; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    border: 2px solid #B175E7; 
+}
+
+.gallery-card img{ 
+    width: 100%; 
+    height: 250px; 
+    object-fit: cover; 
+    transition: 0.4s; 
+}
+
+.gallery-card .card-info{ 
+    padding: 15px; 
+    text-align: center; 
+}
+
+.gallery-card h3{ 
+    color: #FFFFFF; 
+    margin-bottom: 5px; 
+}
+
+.gallery-card p{ 
+    color: #B175E7; 
+    font-size: 14px; 
+}
+
+.gallery-card:hover img{ 
+    transform: scale(1.1); 
+}
+
+.expedition-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+}
+
+.exp-card{ 
+    background: #192B42; 
+    border: 2px solid #B175E7; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    text-align: center; 
+}
+
+.exp-card img{ 
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover; 
+}
+
+.exp-card h4{ 
+    color: #FFFFFF; 
+    padding: 15px 10px 5px; 
+}
+
+.exp-card p{ 
+    padding: 0 10px 15px; 
+    font-size: 14px; 
+}
+
+.env-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+}
+
+.env-card{ 
+    background: #192B42; 
+    border: 2px solid #B175E7; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    text-align: center; 
+}
+
+.env-card img{ 
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover; 
+}
+
+.env-card h4{ 
+    color: #FFFFFF; 
+    padding: 15px; 
+}
+
+.video-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+}
+
+.video-card{ 
+    background: #192B42; 
+    border: 2px solid #B175E7; 
+    border-radius: 12px; 
+    overflow: hidden; 
+}
+
+.video-card video{ 
+    width: 100%; 
+    height: 250px; 
+    object-fit: cover; 
+    background: #000;
+}
+
+.video-info{ 
+    padding: 20px; 
+}
+
+.video-info h3{ 
+    color: #FFFFFF; 
+    margin-bottom: 10px; 
+}
+
+.video-info .by{ 
+    color: #B175E7; 
+    font-size: 14px; 
+    margin-bottom: 10px; 
+}
+
+.types-grid{ 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+}
+
+.type-visual-card{ 
+    background: #192B42; 
+    border: 2px solid #B175E7; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    text-align: center; 
+}
+
+.type-visual-card img{ 
+    width: 100%; 
+    height: 180px; 
+    object-fit: cover; 
+}
+
+.type-visual-card h4{ 
+color: #FFFFFF; 
+padding: 15px; 
+}
+
+.highlight-grid{ 
+display: grid; 
+grid-template-columns: repeat(3, 1fr); 
+gap: 15px; 
+}
+
+.highlight-grid img{ 
+width: 100%; 
+height: 200px; 
+object-fit: cover; 
+border-radius: 8px; 
+border: 2px solid #B175E7; 
+}
+
+.final-gallery-msg{ 
+text-align: center; 
+background: #192B42; 
+border-top: 2px solid #B175E7; 
+padding: 60px 20px; 
+}
+
+.final-gallery-msg h2{ 
+color: #B175E7; 
+margin-bottom: 20px; 
+font-size: 32px; 
+}
+
+@media(max-width: 992px){ 
+.landscape-grid{ 
+grid-template-columns: repeat(2, 1fr); 
+} 
+.expedition-grid{ 
+grid-template-columns: repeat(2, 1fr); 
+} 
+.env-grid{ 
+grid-template-columns: repeat(2, 1fr); 
+} 
+.video-grid{ 
+grid-template-columns: 1fr; 
+} 
+.types-grid{ 
+grid-template-columns: repeat(2, 1fr); 
+} 
+.highlight-grid{ 
+grid-template-columns: repeat(2, 1fr); 
+} 
+}
+
+@media(max-width: 768px){ 
+    .landscape-grid, .expedition-grid, .env-grid, .types-grid, .highlight-grid{ 
+        grid-template-columns: 1fr; } 
+}
+
+.footer{
+    background-color: #0A141E;
+    color: #D8DCE5;
+    padding: 60px 0 20px 0;
+}
+
+.footer-logo{ 
+    width: 160px; 
+}
+
+.footer h4{ 
+    color: #FFFFFF; 
+    margin-bottom: 25px; 
+    font-size: 20px; 
+}
+
+.footer ul li{ 
+    margin-bottom: 10px; 
+}
+
+.footer ul li a{ 
+    color: #D8DCE5; 
+    text-decoration: none;  
+}
+
+.footer ul li a:hover{ 
+    color: #B175E7; 
+}
+
+.contact-list li i{ 
+    color: #B175E7; 
+    margin-right: 8px; 
+    width: 15px;
+}
+
+.social-icons a{ 
+    color: #D8DCE5; 
+    margin-right: 15px; 
+    font-size: 18px; 
+}
+
+.social-icons a:hover{
+     color: #B175E7; 
+}
+
+.footer-bottom{
+    border-top: 1px solid #1A2A3A;
+    margin-top: 40px;
+    padding-top: 20px;
+}
+
+.footer-bottom a{ 
+    color: #D8DCE5; 
+    text-decoration: none; 
+    margin-left: 15px; 
+}
+
+.footer-bottom a:hover{ 
+    color: #B175E7; 
+}
+
+</style>
+</head>
+<body>
+
+    <div class="main-navbar" id="#top">
+
+        <div class="logo-center">
+            <img src="images/firstlogo.jpg.png" class="logo-img" alt="logo">
+            
+         </div>
+         
+         <div class="menu-links">
+             <a href="home.html">Home</a>
+            <a href="history.html">History</a>
+            <a href="types.html">Types</a>
+            <a href="techniques.html">Techniques</a>
+            <a href="sheltering.html">Sheltering</a>
+            <a href="hazards.html">Hazards</a>
+            <a href="records.html">Records</a>
+            <a href="organizations.html">Organizations</a>
+            <a href="success.html">Success Stories</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="latest.html">Latest Developments</a>
+            <a href="guidelines.html">Guidelines</a>
+         </div>
+      </div>
+
+      <main class="gallery-page">
+        
+        <section class="hero-gallery">
+            <div class="hero-overlay">
+                <h1>EXPLORE THE WORLD OF MOUNTAINEERING</h1>
+                <h2>A Visual Journey Through Mountains, Expeditions and Adventure</h2>
+                <p class="sub-text">“Welcome to the Alpine Ascents Gallery, where you can explore the beauty of mountains and discover the world of mountaineering through photographs and videos. From breathtaking mountain landscapes to inspiring expedition moments.”</p>
+            </div>
+        </section>
+
+        <section class="landscapes">
+            <div class="container">
+                <h2 class="section-title">Mountain Landscapes</h2>
+                <p class="section-desc">“Mountains around the world have unique landscapes, geographical features and natural beauty. This collection highlights some of the famous mountain peaks and ranges that attract mountaineers and nature enthusiasts.”</p>
+                <div class="landscape-grid">
+                    <div class="gallery-card">
+                        <img src="images/mount.jpg" alt="Mount Everest">
+                        <div class="card-info">
+                            <h3>Mount Everest</h3>
+                            <p>Himalayas, Nepal–China border</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="images/k2.jpg" alt="K2">
+                        <div class="card-info">
+                            <h3>K2</h3>
+                            <p>Karakoram, Pakistan–China border</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="images/nanjapic.jpg" alt="Nanga Parbat">
+                        <div class="card-info">
+                            <h3>Nanga Parbat</h3>
+                            <p>Himalayas, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="images/meta.jpg" alt="Matterhorn">
+                        <div class="card-info">
+                            <h3>Matterhorn</h3>
+                            <p>Alps, Switzerland–Italy border</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="images/dream.jpg" alt="Mont Blanc">
+                        <div class="card-info">
+                            <h3>Mont Blanc</h3>
+                            <p>Alps, France–Italy border</p>
+                        </div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="images/peak.jpg" alt="Broad Peak">
+                        <div class="card-info">
+                            <h3>Broad Peak</h3>
+                            <p>Karakoram, Pakistan–China border</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <section class="expeditions">
+            <div class="container">
+                <h2 class="section-title">Mountaineering Expeditions</h2>
+                <p class="section-desc">“Mountaineering expeditions bring together climbers, guides, researchers and support teams. These photographs highlight the people, places and shared experiences that make mountain expeditions memorable.”</p>
+                <div class="expedition-grid">
+                    <div class="exp-card">
+                        <img src="images/org.jpt.jpg" alt="Expedition Teams">
+                        <h4>Expedition Teams</h4>
+                        <p>Climbers and support teams working together</p>
+                    </div>
+                    <div class="exp-card">
+                        <img src="images/baseshelt.jpg" alt="Base Camps">
+                        <h4>Mountain Base Camps</h4>
+                        <p>Temporary expedition camps in mountain regions</p>
+                    </div>
+                    <div class="exp-card">
+                        <img src="images/home6.jpg" alt="Journeys">
+                        <h4>Mountain Journeys</h4>
+                        <p>Expedition members travelling through mountain environments</p>
+                    </div>
+                    <div class="exp-card">
+                        <img src="images/success.jpg" alt="Memories">
+                        <h4>Expedition Memories</h4>
+                        <p>Memorable moments from organized expeditions</p>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+        <section class="environment">
+            <div class="container">
+                <h2 class="section-title">The Beauty of Mountain Environments</h2>
+                <p class="section-desc">“Mountain environments are home to glaciers, forests, rivers, wildlife and unique plant species. These natural landscapes are important ecosystems that deserve protection. Responsible mountaineering encourages visitors to respect nature and reduce their environmental impact.”</p>
+                <div class="env-grid">
+                    <div class="env-card">
+                        <img src="images/ice2.jpg" alt="Glaciers">
+                        <h4>Glaciers and Ice</h4>
+                    </div>
+                    <div class="env-card">
+                        <img src="images/alphine.jpg" alt="Lakes">
+                        <h4>Alpine Lakes</h4>
+                    </div>
+                    <div class="env-card">
+                        <img src="images/flower.jpg" alt="Valleys">
+                        <h4>Mountain Valleys</h4>
+                    </div>
+                    <div class="env-card">
+                        <img src="images/sardi.jpg" alt="Wildlife">
+                        <h4>Mountain Wildlife</h4>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <section class="videos">
+            <div class="container">
+                <h2 class="section-title">Watch & Learn – Mountaineering Videos</h2>
+                <p class="section-desc">“Explore informative videos that introduce mountain environments, expedition experiences, climbing communities and the science of mountain exploration....”</p>
+                <div class="video-grid">
+                    
+                    <div class="video-card">
+                        <video controls poster="images/vedio1-thumb.jpg">
+                            <source src="images/vedio1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="video-info">
+                            <h3>Visualizing a Glacier – Mount Everest</h3>
+                            <p class="by">By National Geographic Education</p>
+                            <p>Discover how scientists and mapping teams study the Khumbu Glacier and use technology to understand changes in mountain ice.</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <video controls poster="images/vedio2-thumb.jpg">
+                            <source src="images/vedio2.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="video-info">
+                            <h3>International Mountain Sports Training Course</h3>
+                            <p class="by">By UIAA</p>
+                            <p>Learn about an international mountain sports training course organized in Bariloche, Argentina. The course covered mountain medicine, techniques and safety.</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <video controls poster="images/vedio3-thumb.jpg">
+                            <source src="images/vedio3.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="video-info">
+                            <h3>Inside the Perpetual Planet Expedition to Mount Everest</h3>
+                            <p class="by">By National Geographic</p>
+                            <p>Discover how scientists study ice cores and collect climate data in the high mountain environment of Everest.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+         </section>
+
+         <section class="types-visual">
+            <div class="container">
+                <h2 class="section-title">Types of Mountaineering – Visual Collection</h2>
+                <p class="section-desc">“Mountaineering includes different forms of mountain exploration and climbing. Each has its own environment, challenges and skills.”</p>
+                <div class="types-grid">
+                    <div class="type-visual-card">
+                        <img src="images/card2.jpg" alt="Rock Climbing">
+                        <h4>Rock Climbing</h4>
+                    </div>
+                    <div class="type-visual-card">
+                        <img src="images/climb10.jpg" alt="Snow Climbing">
+                        <h4>Snow and Alpine Climbing</h4>
+                    </div>
+                    <div class="type-visual-card">
+                        <img src="images/iceclimb.jpg" alt="Ice Climbing">
+                        <h4>Ice Climbing</h4>
+                    </div>
+                    <div class="type-visual-card">
+                        <img src="images/atticlimb.jpg" alt="High Altitude">
+                        <h4>High-Altitude Mountaineering</h4>
+                    </div>
+                </div>
+            </div>
+         </section>
+
+         <section class="highlights">
+            <div class="container">
+                <h2 class="section-title">Moments Worth Remembering</h2>
+                <p class="section-desc">“Every photograph captures a unique moment from the world of mountains. Explore the landscapes, expedition communities and natural environments that make mountaineering a remarkable experience.”</p>
+                <div class="highlight-grid">
+                    <img src="images/card1.jpg" alt="">
+                    <img src="images/images (6).jpg" alt="">
+                    <img src="images/climb3.jpg" alt="">
+                    <img src="images/climb7.jpg" alt="">
+                    <img src="images/climb8.jpg" alt="">
+                    <img src="images/images (5).jpg" alt="">
+                </div>
+            </div>
+         </section>
+
+         <section class="final-gallery-msg">
+            <div class="container">
+                <h2>Discover. Explore. Appreciate.</h2>
+                <p>“Mountains are more than destinations. They are natural environments filled with beauty, history and discovery. Through photographs and educational videos, Alpine Ascents celebrates the world of mountaineering and encourages respect for mountain landscapes.”</p>
+            </div>
+        </section>
+
+      <footer class="footer">
+           <div class="container">
+               <div class="row">
+            
+            <div class="col-12 col-lg-3 mb-4">
+                <img src="images/firstlogo.jpg.png" alt="Alpine Ascents Logo" class="footer-logo">
+                <p>Few steps away from the peaks. Discovering different mountain ranges, enjoying breathtaking sunrises, and experiencing the beauty of high-altitude adventure with Alpine Ascents...</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/accounts/login/?hl=en"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    <a href="https://x.com/?lang=en"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>Experiences</h4>
+                <ul class="list-unstyled">
+                    <li><a href="https://www.apricottours.pk/tour-tag/pakistan-mountains/">Expedition Packages</a></li>
+
+                    <li><a href="https://ascent.lifehappensoutdoors.com/?utm_source=google&utm_medium=cpc&utm_campaign=ascent_uae_membership_pilot_2026&utm_id=24471205183&utm_content=ascent_uae_search_rsa&utm_term=mountain%20training%20programme&gad_source=1&gad_campaignid=24471205183&gbraid=0AAAAADLpv_51xsuas00XOQMlMdnJcsQOU&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTtsgH0NnVkNN4YhyqK699H1HM4kijoDNYt0kEBbnatKcXgRLAEUrc0aArlwEALw_wcB">Training Programs</a></li>
+
+                    <li><a href="https://www.namasadventure.com/gear-rental-namas-adventure">Gear Rental</a></li>
+
+                    <li><a href="https://www.alpine-guides.com/climb/planning-your-climbing-trip/accomodation/">Accommodation</a></li>
+                    
+                    <li><a href="https://www.tripadvisor.com/Attractions-g295414-Activities-c61-t215-Karachi_Sindh_Province.html">Activities & Tours</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-3 mb-4">
+                <h4>About Us</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Who We Are</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Partner Program</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-lg-3 mb-4">
+                <h4>Contact Us</h4>
+                <ul class="list-unstyled contact-list">
+                    <li><i class="fas fa-envelope"></i> info@alpineaascents.com</li>
+                    <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Karachi, Sindh, Pakistan</li>
+                </ul>
+
+                <h4 class="quick">Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr style="border-color: #1A2A3A; margin: 30px 0;">
+
+        <div class="row footer-bottom">
+            <div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <p>© 2026 Alpine Ascents. All rights reserved.</p>
+            </div>
+            <div class="col-12 col-md-6 text-center text-md-end">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>
